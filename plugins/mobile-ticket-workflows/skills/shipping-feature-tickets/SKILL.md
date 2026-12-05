@@ -38,15 +38,16 @@ Silence is not approval. A deadline from someone else is not approval. Gates tha
 ## Phases
 
 ### 1. Start
-1. Transition the ticket to In Progress.
-2. Ask the user for the T-shirt size. Keep working while you wait; set it when answered. Still unanswered at the evidence gate: ask again there.
+0. Check for earlier work on this key: ticket status, branches, worktrees and PRs in each repo. If any exists, tell the user what you found and ask: continue from it, or start clean. Never delete, reset or overwrite existing branches, worktrees or PRs yourself.
+1. Transition the ticket to In Progress (skip if it already is).
+2. Ask the user for the T-shirt size. Keep working while you wait; set it when answered (find the field in the issue's editable-field metadata; if the ticket has no size field, say so instead of guessing one). Still unanswered at the evidence gate: ask again there.
 3. Set up: one worktree per app repo from `origin/main` (add the shared KMP repo's once the trace shows it is touched) (never the main checkout), and **one simulator and one emulator for this ticket**, named after the key, with the lock written before first use (see notes). Use only those two. Never use a device you did not create, even an idle one.
 
 ### 2. Read everything
 Read in full, in parallel: the ticket, every ticket comment, the PRD, every PRD page comment, each linked Confluence page and its comments, the designs.
 
 **Output — requirements sheet:**
-- Acceptance criteria, numbered, each with its source.
+- Acceptance criteria, numbered, each with its source. The ticket's own ACs set the scope; when the PRD covers several stories, the other stories are context and blast radius, not work for this ticket.
 - Reconciliations: where a later comment from the ticket owner or design changes the PRD body, the comment wins; list each one.
 - Open product points: anything the documents do not answer. These are never yours to decide, not even as "default unless you object".
 

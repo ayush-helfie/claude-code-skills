@@ -1,5 +1,5 @@
 {
   "name": "mobile-ticket-workflows",
   "description": "End-to-end workflows for taking Jira tickets through the iOS and Android apps: read, plan, build on both platforms, review, device QA, evidence, draft PRs",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

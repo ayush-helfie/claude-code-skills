@@ -36,6 +36,7 @@ Working notes for `shipping-feature-tickets`. Exact phone numbers, OTPs, usernam
 
 ## Jira
 
+- Confluence page comments are not returned with the page. Search for them (`type = comment AND container = <pageId>`), then read each long one in full; a zero result is worth stating in the requirements sheet.
 - Transitions go one hop at a time: Open → To Do → In Progress → Development Complete.
 - Evidence comment: `addOrEditJiraIssueComment` with `contentFormat: "html"`. Attach files with the connector's `uploadAttachmentToJiraIssue` (run the returned upload command, then call again with the `fileId`). Embed an attached file with a `media-single` figure carrying the `fileId`; do not also pass `inlineFileId`. Pass `commentId` to edit your own comment instead of adding a second.
 - The Artifact is private, so the Jira table's evidence column points at screenshots attached to the ticket (one per case that proves it), not at the Artifact.
