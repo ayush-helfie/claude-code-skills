@@ -16,7 +16,7 @@ Working notes for `shipping-feature-tickets`. Exact phone numbers, OTPs, usernam
 ## Devices
 
 - One simulator and one AVD per ticket, created by this session, named after the key (for example `HD7001 iPhone`, `hd7001_emu`). Give the emulator a fixed port.
-- Lock: write `~/.claude/device-locks/<KEY>.md` with the session, date, simulator name and UDID, AVD name and serial, Maestro ports, and the test accounts in use. Before creating or booting anything, read every file in that folder; a device listed in another lock, or any device this session did not create, is off limits (no boot, install, wipe, kill).
+- Lock: write `~/.claude/device-locks/<KEY>.md` (create the folder if it is missing) with the session, date, simulator name and UDID, AVD name and serial, Maestro ports, and the test accounts in use. Before creating or booting anything, read every file in that folder; a device listed in another lock, or any device this session did not create, is off limits (no boot, install, wipe, kill).
 - Always address devices explicitly: `adb -s <serial>`, `xcrun simctl ... <udid>`, `maestro --device <id>`. Never "the booted one", never `shutdown all` or `killall`.
 - Device driving is done by a Sonnet subagent using Maestro on both platforms; `adb`/`simctl` only for setup, screenshots and recordings. One device and one account per agent.
 - Every Maestro call gets a unique `--driver-host-port`; check `maestro hierarchy` against a screenshot of the locked device before the first tap. Forbid `clearState`, `clearKeychain` and uninstall in every brief; use a plain `launchApp`.

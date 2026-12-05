@@ -11,7 +11,7 @@ A ticket key on its own is the instruction to ship that feature on **both iOS an
 
 Fetch the issue first. If its type is Bug or a QA defect, this skill does not apply.
 
-**Dry run:** if the user says "dry run", do every read, make no external write (Jira, GitHub, push, devices), and list each write you would have made.
+**Dry run:** if the user says "dry run", do every read, make no external write (Jira, GitHub, push, devices), and list each write you would have made. The current-behaviour trace is code-reading only in a dry run.
 
 Machine setup, device, evidence and Jira mechanics: read [helfie-mobile-notes.md](helfie-mobile-notes.md) before Phase 1 step 3; it applies to every later phase. Exact accounts, paths and credentials live in the platform repos' memory, not here.
 
@@ -38,7 +38,10 @@ Silence is not approval. A deadline from someone else is not approval. Gates tha
 ## Phases
 
 ### 1. Start
-0. Check for earlier work on this key: ticket status, branches, worktrees and PRs in each repo. If any exists, tell the user what you found and ask: continue from it, or start clean. Never delete, reset or overwrite existing branches, worktrees or PRs yourself.
+0. Check for earlier work on this key: ticket status, branches, worktrees and PRs in each repo. If any exists, tell the user what you found and ask: continue from it, or start clean. Never delete, reset or overwrite existing branches, worktrees or PRs yourself. Step 3 (setup) waits for this answer; Phase 2 reading does not.
+   - In that message, map what exists to the phases (plan, code, review, QA evidence, PRs, Jira comment, status) and name the phase you would resume at: the earliest one whose required output is missing.
+   - Approvals do not carry over from earlier sessions. Every gate is asked again in this session, showing the existing output (for example the existing evidence) rather than redoing it.
+   - A branch already checked out in another worktree: ask whether that worktree is free to use. Never work in a worktree another session may be using, and never add a second worktree for the same branch.
 1. Transition the ticket to In Progress (skip if it already is).
 2. Ask the user for the T-shirt size. Keep working while you wait; set it when answered (find the field in the issue's editable-field metadata; if the ticket has no size field, say so instead of guessing one). Still unanswered at the evidence gate: ask again there.
 3. Set up: one worktree per app repo from `origin/main` (add the shared KMP repo's once the trace shows it is touched) (never the main checkout), and **one simulator and one emulator for this ticket**, named after the key, with the lock written before first use (see notes). Use only those two. Never use a device you did not create, even an idle one.
