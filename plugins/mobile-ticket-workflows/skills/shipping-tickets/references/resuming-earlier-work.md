@@ -4,6 +4,8 @@ Read this only when Phase 1 step 0 finds earlier work on the ticket.
 
 Never delete, reset or overwrite existing branches, worktrees, PRs, devices or evidence yourself.
 
+A PR in another repo that only cites the key (for example the test PR that found a bug) is not earlier work on the ticket. Mention it to the user in one line and carry on without the resume question.
+
 ## The message to the user
 
 Send one message that:

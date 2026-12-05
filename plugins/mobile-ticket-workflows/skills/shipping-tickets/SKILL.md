@@ -1,15 +1,20 @@
 ---
-name: shipping-feature-tickets
-description: Use when the user sends a Jira ticket link or a bare key such as HD-1234 and the ticket is a new feature, story, or an extension of an existing feature in the iOS and Android apps — before reading code, planning, or touching Jira. Not for bug or QA-defect tickets.
+name: shipping-tickets
+description: Use when the user sends a Jira ticket link or a bare key such as HD-1234 for work in the iOS and Android apps — a new feature, story or extension of a feature, or a bug or QA defect — before reading code, reproducing, planning, or touching Jira.
 ---
 
-# Shipping Feature Tickets
+# Shipping Tickets
 
 ## Overview
 
-A ticket key on its own is the instruction to ship that feature on **both iOS and Android**. Do not ask "shall I implement this?". Work the phases in order. Each phase has a required output; the next phase does not start without it.
+A ticket key on its own is the instruction to ship that ticket. Do not ask "shall I implement this?". Work the phases in order. Each phase has a required output; the next phase does not start without it.
 
-Fetch the issue first. If its type is Bug or a QA defect, this skill does not apply.
+Fetch the issue first. Its type picks the path:
+
+| Ticket type | Scope | Phases 2-3 |
+|---|---|---|
+| Feature, story, extension | **Both iOS and Android** | Read everything, then brainstorm the plan (below) |
+| Bug, QA defect | The affected platform, with a check of the other | Read `references/bug-tickets.md` at Phase 2 and follow it instead; it also adjusts Phases 4, 6, 8 and 9 |
 
 **References are loaded per phase.** A phase that says "Read `references/...` first" means read that file when you reach the phase, not earlier, and do not start the phase without it. Exact accounts, paths and credentials live in the platform repos' memory, not in this skill.
 
@@ -29,7 +34,7 @@ These always wait for the user:
 |---|---|---|
 | Earlier work found | What exists, mapped to phases | Continuing from it or starting clean |
 | T-shirt size | The question "What T-shirt size?" (never suggest or set one yourself) | Setting the size field |
-| Design and plan | The brainstorming design, with reconciliations and open product points | Implementation |
+| Design and plan | Feature: the brainstorming design, with reconciliations and open product points. Bug: the fix plan with the root cause | Implementation |
 | Pre-existing review finding | The finding and the proposed fix | Touching code we did not change |
 | Product question | The drafted Jira comment, with the @mention of the ticket owner visible | Posting it |
 | Evidence | The evidence Artifact | Push, draft PRs, Jira evidence comment |
@@ -44,12 +49,12 @@ The only Jira writes are the two transitions, the size, and the two approved com
 0. Check for earlier work on this key: ticket status; branches, worktrees and PRs in each repo (also PRs under the parent epic's key); the evidence folder under any spelling of the key and the epic's evidence folder; simulators and emulators named after the key. If anything exists, read `references/resuming-earlier-work.md` and follow it. Step 3 waits for the user's answer; Phase 2 does not.
 1. Transition the ticket to In Progress (skip if it already is).
 2. Ask the user for the T-shirt size. Keep working while you wait. Find the field in the issue's editable-field metadata; if the ticket has no size field, say so. Still unanswered at the evidence gate: ask again there.
-3. Read `references/workspace-and-builds.md` and `references/devices.md`, then set up one worktree per app repo and **one simulator and one emulator for this ticket**, locked before first use. Never the main checkout. Never a device you did not create, even an idle one.
+3. Read `references/workspace-and-builds.md` and `references/devices.md`, then set up one worktree per app repo and **one simulator and one emulator for this ticket**, locked before first use. Bug ticket: only the affected platform's worktree and device, sized to the ticket's environment. Never the main checkout. Never a device you did not create, even an idle one.
 
-### 2. Read everything
+### 2. Read everything (feature)
 Read `references/reading-and-requirements.md` first. Read in full, in parallel: the ticket, every ticket comment, the PRD, every PRD page comment, each linked Confluence page and its comments, the designs. Output: the requirements sheet (acceptance criteria with sources, reconciliations, open product points). Open product points are never yours to decide.
 
-### 3. Brainstorm the plan
+### 3. Brainstorm the plan (feature)
 Read `references/planning.md` first. **REQUIRED SUB-SKILL:** invoke `superpowers:brainstorming` with the requirements sheet. The plan must contain five sections: current behaviour (traced on one platform with temporary logs), QA test plan (acceptance criteria plus blast radius), implementation split for parallel work, scoped accessibility ids, flagged product decisions. Its approval step is the "Design and plan" gate.
 
 ### 4. Build
@@ -87,7 +92,10 @@ Read `references/shipping.md` first. Push and open a **draft** PR per repo; post
 | "I know this phase, skip its reference" | The reference holds the rules that were learned the hard way. Read it when the phase starts. |
 | "I'll ask before moving the ticket" | In Progress and Development Complete are standing instructions. |
 | "Suggest size M" | Ask; the user picks. |
-| "A short inline plan is enough" | Brainstorming skill, with all five plan sections. |
+| "A short inline plan is enough" | Feature: brainstorming skill, with all five plan sections. Bug: systematic-debugging and the fix plan. |
+| "QA already attached the before shots" | Reproduce it yourself anyway, with logs unless the code proves it is purely visual. |
+| "A screenshot test reproduces it, no device needed" | Reproduce on a device matched to the ticket's environment. |
+| "The ticket says the other platform is fine" | Verify it. |
 | "Review after QA" | Review first; QA runs on the reviewed code. |
 | "They are only drafts" | Nothing is pushed or opened before evidence approval. |
 | "The PRs are already open, so it is Development Complete" | Only after this session's evidence approval and the Jira comment. |

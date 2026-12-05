@@ -4,7 +4,7 @@ Read at Phase 1 step 3, before creating, booting or driving any simulator or emu
 
 ## One simulator, one emulator, locked
 
-- One simulator and one AVD per ticket, created by this session, named after the key (for example `HD7001 iPhone`, `hd7001_emu`). Give the emulator a fixed port.
+- One simulator and one AVD per ticket, created by this session, named after the key (for example `HD7001 iPhone`, `hd7001_emu`). Give the emulator a fixed port that `adb devices` and the other lock files show is free.
 - Before creating or booting anything, read every file in `~/.claude/device-locks/` (create the folder if it is missing). A device listed in another lock, or any device this session did not create, is off limits: no boot, install, wipe or kill.
 - Write `~/.claude/device-locks/<KEY>.md` before first use: session, date, simulator name and UDID, AVD name and serial, Maestro ports, test accounts in use.
 - Address devices explicitly every time: `adb -s <serial>`, `xcrun simctl ... <udid>`, `maestro --device <id>`. Never "the booted one", never `shutdown all` or `killall`.

@@ -7,7 +7,7 @@
     {
       "name": "mobile-ticket-workflows",
       "source": "./plugins/mobile-ticket-workflows",
-      "description": "End-to-end workflows for taking Jira tickets through the iOS and Android apps: read, plan, build on both platforms, review, device QA, evidence, draft PRs"
+      "description": "End-to-end workflow for taking Jira feature and bug tickets through the iOS and Android apps: read, reproduce or plan, build, review, device QA, evidence, draft PRs"
     }
   ]
 }
