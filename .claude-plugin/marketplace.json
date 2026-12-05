@@ -3,21 +3,5 @@
   "owner": {
     "name": "Ayush Singh"
   },
-  "plugins": [
-    {
-      "name": "pr-helper",
-      "source": "./plugins/pr-helper",
-      "description": "Writes PR titles and bodies that stay in sync with the Jira ticket: the org PR template (Ticket, User-Facing Changes, Technical Changes, Feature Flags, Risks) plus ticket ACs as a checklist (researched in Jira/Confluence and confirmed with you when unclear), verification and build for QA. Blocks gh pr create until the body has the template sections and acceptance criteria."
-    },
-    {
-      "name": "pair-pr-reviewer",
-      "source": "./plugins/pair-pr-reviewer",
-      "description": "Pair-reviews a pull request with you group by group: gathers Jira/Confluence context, shows findings as tables, posts only the comments you pick, marks reviewed files as viewed, and reviews the tests last."
-    },
-    {
-      "name": "review-responder",
-      "source": "./plugins/review-responder",
-      "description": "Works through review comments on your PR with you: verifies each against the code and its consumers, decides non-test comments one at a time, batches test comments, plans the fixes, then replies to and resolves threads and updates the PR description."
-    }
-  ]
+  "plugins": []
 }
