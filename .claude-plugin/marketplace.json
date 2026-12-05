@@ -3,5 +3,11 @@
   "owner": {
     "name": "Ayush Singh"
   },
-  "plugins": []
+  "plugins": [
+    {
+      "name": "mobile-ticket-workflows",
+      "source": "./plugins/mobile-ticket-workflows",
+      "description": "End-to-end workflows for taking Jira tickets through the iOS and Android apps: read, plan, build on both platforms, review, device QA, evidence, draft PRs"
+    }
+  ]
 }
