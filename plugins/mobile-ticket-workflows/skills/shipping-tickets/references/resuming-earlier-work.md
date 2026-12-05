@@ -4,7 +4,7 @@ Read this only when Phase 1 step 0 finds earlier work on the ticket, or a status
 
 Never delete, reset or overwrite existing branches, worktrees, PRs, devices or evidence yourself.
 
-A PR in another repo that only cites the key (for example the test PR that found a bug) is not earlier work on the ticket. Mention it to the user in one line and carry on without the resume question.
+Earlier work means work toward this ticket's own acceptance criteria or defect. A hit under the epic's, a sibling's or a linked ticket's key that does something else, or a PR that only cites this key (for example the test PR that found a bug), is not earlier work: mention it in one line and carry on without the resume question.
 
 ## The message to the user
 
