@@ -24,7 +24,7 @@ Read at the start of Phase 9, after the user has approved the evidence in this s
 
 ## 3. Status
 
-- Transition to Development Complete. Transitions go one hop at a time: Open → To Do → In Progress → Development Complete.
+- Transition to Dev Complete (some views show it as Development Complete; use the transition the ticket offers). Transitions go one hop at a time: Open → To Do → In Progress → Dev Complete.
 
 ## 4. Cleanup
 

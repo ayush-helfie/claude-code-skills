@@ -1,6 +1,6 @@
 # Bug tickets
 
-Read at the start of Phase 2 when the ticket's type is Bug or it is a QA defect. It replaces `reading-and-requirements.md` and `planning.md`, and changes Phases 4, 6, 8 and 9 as listed below. Everything else in SKILL.md applies unchanged: In Progress, the T-shirt size question, device lock, code review, independent evidence review, the evidence gate, draft PRs, Development Complete, cleanup.
+Read at the start of Phase 2 when the ticket describes a defect, whatever its Jira type. It replaces `reading-and-requirements.md` and `planning.md`, and changes Phases 4, 6, 8 and 9 as listed below. Everything else in SKILL.md applies unchanged: In Progress, the T-shirt size question, device lock, code review, independent evidence review, the evidence gate, draft PRs, Dev Complete, cleanup. Where a repo memory note disagrees with this file (for example about when to capture before-shots), this file wins.
 
 ## Phase 2: Read, then reproduce
 
@@ -13,7 +13,9 @@ Read at the start of Phase 2 when the ticket's type is Bug or it is a QA defect.
 - Capture a "before" screenshot and a short recording of the failing path, from the code as it is on `origin/main`.
 - Add temporary logs tagged `<KEY>-TMP` along the suspect path and record what actually happens: inputs, state, responses, measured sizes.
 - **Skipping logs** is allowed only for a purely visual bug, and only after reading the code confirms that no logic, data or state is involved. Write that classification and the file and line it rests on into the fix plan. Measure a visual bug from the view hierarchy instead (Android `uiautomator dump`, iOS `maestro hierarchy`): the bounds of the affected views, before and after.
-- Cannot reproduce: stop and tell the user what you matched and what you tried. Never fix blind.
+- Intermittent bug: try at least ten times, then force the suspected race (throttled or offline network, a `<KEY>-TMP` delay at the suspect point, backgrounding at the critical moment) before calling it not reproducible.
+- Cannot reproduce: stop and tell the user what you matched and what you tried. Never fix blind. If it does not reproduce because the fix is already on `origin/main`, say which commit and PR, and stop.
+- Dry run: you cannot reproduce. Give the root cause from the code read and label it and the fix plan a hypothesis, to be confirmed by reproduction.
 
 ## Phase 3: Root cause and fix plan
 
@@ -28,6 +30,8 @@ Read at the start of Phase 2 when the ticket's type is Bug or it is a QA defect.
 6. **Flagged product, copy or design decisions**, decided and open. Open ones follow the product-question rule in SKILL.md: draft the comment for the ticket owner, show the user, post on approval.
 
 **Platform scope.** Fix only the platform the bug is on. Check whether the other platform has the same defect: read its code for the same cause first, and look on a device when the code cannot settle it. The ticket saying "not affected" is a claim to verify, not a result. If the other platform has it too, tell the user and ask: same ticket, or a new one.
+
+**When a bug is bigger than one platform.** If the fix needs both apps, shared KMP code or a product decision, say so in the fix plan and use the feature rules for scope: both platforms, KMP first, PR order as in `shipping.md`. If part of the cause is in the backend, name it and the evidence, tell the user, and fix only the app side; never touch a backend repo.
 
 ## Phase 4: Build
 
