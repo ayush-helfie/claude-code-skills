@@ -9,6 +9,7 @@ Read at Phase 1 step 3, before creating a worktree or running a build. Exact pat
 - Design docs, plans, the QA checklist and all evidence live in an `evidence/<KEY>/` folder beside the repos, never in the branch or the worktree.
 - The session may start in some other checkout or branch (for example a `production-main` worktree). Do not read code there for the ticket: create the ticket worktree from `origin/main` first and read code only in it.
 - **Start the first build in the background** as soon as the worktree exists, and keep reading or planning meanwhile. A first Debug build can take more than ten minutes. Build the test target in the background too, as soon as the regression test is written, so compile errors show early.
+- **Build with the flags the ticket's screens need** (repo memory lists them, for example the localisation flag behind the language picker). For a bug, keep the `origin/main` "before" build in `evidence/<KEY>/builds/before/` so a missing before shot is a reinstall, not a rebuild.
 
 ## Android
 

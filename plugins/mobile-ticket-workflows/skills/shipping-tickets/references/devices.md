@@ -9,6 +9,11 @@ Read at Phase 1 step 3, before creating, booting or driving any simulator or emu
 - Write `~/.claude/device-locks/<KEY>.md` before first use: session, date, simulator name and UDID, AVD name and serial, Maestro ports, test accounts in use.
 - Address devices explicitly every time: `adb -s <serial>`, `xcrun simctl ... <udid>`, `maestro --device <id>`. Never "the booted one", never `shutdown all` or `killall`.
 
+## Host load and setup
+
+- Before booting or a capture run, compare `sysctl -n vm.loadavg` (1-minute) with `sysctl -n hw.ncpu`. Above the core count, queue the device work, tell the user, and do code and test work meanwhile. Boot emulators headless (`-no-window -no-audio`).
+- Right after boot: apply the emulator DNS fix from repo memory, and on Android set `window_animation_scale`, `transition_animation_scale` and `animator_duration_scale` to 0, so endless animations (Lottie) do not stall Maestro.
+
 ## Driving
 
 - A Sonnet subagent drives through Maestro on both platforms; `adb` and `simctl` are only for setup, screenshots and recordings. One device and one account per agent.
@@ -27,6 +32,7 @@ Logins and language switches cost more than the captures. Briefs use the templat
 
 - Match accounts to the code, not to API field names. Read the condition that shows the element under test (the view or cell that decides it, with file and line), then pick or create an account that meets exactly that condition. Note the condition and the matching accounts in repo memory for next time.
 - On dev and test environments only, sign up a fresh random number per device (the rule and fixed OTP are in repo memory). Never on beta, staging or production.
+- Create those accounts with the sign-up API in repo memory, not the app's sign-up screens, unless sign-up is under test.
 - A ticket reported on staging: reproduce on the dev or test flavour first with a fresh account. Only if it does not show there, ask the user for a staging account; do not sign up for one.
 - A bug that needs two devices on one account: this ticket's one device plays the device under test; stand in for the other with the API call it would make. If that cannot work, ask the user before creating a second device, and lock it too.
 
