@@ -4,7 +4,7 @@ Read at the start of Phase 6. It covers Phases 6, 7 and 8. The device rules in `
 
 ## Phase 6: QA run
 
-- Per platform in parallel, a Sonnet QA agent reads the QA checklist and drives the locked device through Maestro.
+- Per platform in parallel, a Sonnet QA agent reads the QA checklist and drives the locked device through Maestro. Write its brief from the template in `briefs.md`; the evidence reviewer in Phase 7 uses the template there too.
 - Screenshots: the few that prove each case, not every screen.
 - Recordings: one short, to-the-point recording per flow. iOS `xcrun simctl io <udid> recordVideo --codec=h264` (stop with `kill -INT`); Android `adb -s <serial> shell screenrecord`.
 - Open every screenshot yourself before labelling it.

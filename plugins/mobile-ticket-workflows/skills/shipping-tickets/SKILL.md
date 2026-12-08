@@ -47,6 +47,8 @@ The only Jira writes are the two transitions, the size, and the two approved com
 ## Phases
 
 ### 1. Start
+**In parallel, in the first message after fetching the issue:** the earlier-work search (step 0), the size read (step 2), and Phase 2's reading. As soon as step 3 creates a worktree, start its first build in the background. Nothing in Phase 1 waits on anything else unless a step says so.
+
 0. Check for earlier work, after `git fetch origin` in each repo. Search every spelling of the key (`HD-1234`, `hd-1234`, `hd1234`) and also the keys of its sub-tasks, its linked tickets, its parent epic and any ticket its description names as a dependency:
    - ticket status, assignee and size;
    - branches, PRs in any state (open, merged, closed) and every path in `git worktree list`, wherever it lives;
@@ -54,9 +56,9 @@ The only Jira writes are the two transitions, the size, and the two approved com
    - evidence folders, build folders, simulators and emulators named after the key.
 
    If anything exists, or the status is not Open or To Do, read `references/resuming-earlier-work.md` and follow it. Step 3 waits for the user's answer; Phase 2 does not, unless that reference says the ticket is finished or parked, in which case everything waits.
-1. Transition the ticket to In Progress only from Open or To Do, and only when it is assigned to the user. Any other status or assignee is the "Status or assignee" gate: say what you found and ask.
+1. Transition the ticket to In Progress only from Open or To Do, and only when it is assigned to the user. Any other status or assignee is the "Status or assignee" gate: say what you found and ask. Transitions go one hop at a time (Open → To Do → In Progress); use the hop ids saved in repo memory, or list the transitions once and save them there.
 2. T-shirt size: the field is "Tshirt Size" (`customfield_10105`; it is returned only when set). Already set: say the value and do not ask. Empty: ask the user and keep working while you wait. Still unanswered at the evidence gate: ask again there.
-3. Read `references/workspace-and-builds.md` and `references/devices.md`, then set up one worktree per app repo and **one simulator and one emulator for this ticket**, locked before first use. Bug ticket: only the affected platform's worktree and device; create the device after the bug sheet, sized to the ticket's environment. Never the main checkout. Never a device you did not create, even an idle one.
+3. Read `references/workspace-and-builds.md` and `references/devices.md`, then set up one worktree per app repo and **one simulator and one emulator for this ticket**, locked before first use. Bug ticket: only the affected platform's worktree and device; create the device after the bug sheet, sized to the ticket's environment. Never the main checkout, and no code reading in whatever checkout the session started in. Start the first build in the background as soon as the worktree exists. Never a device you did not create, even an idle one.
 
 ### 2. Read everything (feature)
 Read `references/reading-and-requirements.md` first. Read in full, in parallel: the ticket, every ticket comment, the PRD, every PRD page comment, each linked Confluence page and its comments, the designs. Output: the requirements sheet (acceptance criteria with sources, reconciliations, open product points). Open product points are never yours to decide. If the code on `origin/main` already meets every acceptance criterion, stop and tell the user; do not invent work.
@@ -92,6 +94,9 @@ Publish one private Claude Artifact with the evidence, send the link, and **wait
 ### 9. Ship (after approval only)
 Read `references/shipping.md` first. Push and open a **draft** PR per repo; post the Jira evidence comment (HTML table plus PR links); transition to Dev Complete; clean up worktrees, devices and lock.
 
+### 10. Retro
+Tell the user, in at most five lines, the biggest avoidable time losses with minutes, each with its fix. Save the app-specific fixes to repo memory yourself (accounts, flow paths, transition ids). Changes to this skill: propose them to the user; never edit the plugin's cached files.
+
 ## Common mistakes
 
 | Thought | Reality |
@@ -106,6 +111,9 @@ Read `references/shipping.md` first. Push and open a **draft** PR per repo; post
 | "QA already attached the before shots" | Reproduce it yourself anyway, with logs unless the code proves it is purely visual. |
 | "A screenshot test reproduces it, no device needed" | Reproduce on a device matched to the ticket's environment. |
 | "The ticket says the other platform is fine" | Verify it. |
+| "Reusing the shared style keeps English identical" | Prove it before any device run: render or snapshot the old against the new, and put how in the fix plan. |
+| "The API says no consent, so this account shows the button" | Read the code condition that shows the element, then match accounts to it. |
+| "The agent knows which screen to reach" | Brief it with the account order, reusable login and language flows, and how to open the screen. |
 | "Review after QA" | Review first; QA runs on the reviewed code. |
 | "They are only drafts" | Nothing is pushed or opened before evidence approval. |
 | "The PRs are already open, so it is Dev Complete" | Only after this session's evidence approval and the Jira comment. |

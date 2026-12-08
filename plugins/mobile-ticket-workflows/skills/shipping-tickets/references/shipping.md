@@ -24,7 +24,7 @@ Read at the start of Phase 9, after the user has approved the evidence in this s
 
 ## 3. Status
 
-- Transition to Dev Complete (some views show it as Development Complete; use the transition the ticket offers). Transitions go one hop at a time: Open → To Do → In Progress → Dev Complete.
+- Transition to Dev Complete (some views show it as Development Complete; use the transition the ticket offers). Transitions go one hop at a time: Open → To Do → In Progress → Dev Complete. Use the transition ids saved in repo memory; if none are saved, list the ticket's available transitions once, then save each hop's id there.
 
 ## 4. Cleanup
 

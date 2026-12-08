@@ -10,6 +10,7 @@ Read at the start of Phase 2 when the ticket describes a defect, whatever its Ji
 
 **Reproduce it yourself. Always, even when QA attached before-shots.**
 - Match the ticket's environment on this ticket's locked device: same screen size and density, OS level, language, build flavour. Tickets usually give pixels only: take density, navigation mode and font scale from the named device's real spec and from QA's screenshot, and state what you assumed. A bug that depends on screen size will not show on a default device; create the simulator or AVD to the ticket's dimensions.
+- Pick the account by the code's condition, not by what an API field seems to say: read the code that decides whether the affected element shows (for example a cell that shows a button only when `status == INACTIVE`), then check candidate accounts against that exact condition. Do this before briefing a capture agent, and brief it from `briefs.md`.
 - Capture a "before" screenshot and a short recording of the failing path, from the code as it is on `origin/main`.
 - Add temporary logs tagged `<KEY>-TMP` along the suspect path and record what actually happens: inputs, state, responses, measured sizes.
 - **Skipping logs** is allowed only for a purely visual bug, and only after reading the code confirms that no logic, data or state is involved. Write that classification and the file and line it rests on into the fix plan. Measure a visual bug from the view hierarchy instead (Android `uiautomator dump`, iOS `maestro hierarchy`): the bounds of the affected views, before and after.
@@ -26,8 +27,9 @@ Read at the start of Phase 2 when the ticket describes a defect, whatever its Ji
 2. **Fix**: the smallest change that removes the cause. Whether logs were used or the bug was classified as visual, and why.
 3. **Regression test** that fails before the fix and passes after.
 4. **QA cases**: the ticket's own steps as case 1, plus blast radius: every other language, screen size, state and screen that shares the changed code. For a layout fix made for one language, the other languages are controls that must look unchanged.
-5. **Other platform**: the result of the check below.
-6. **Flagged product, copy or design decisions**, decided and open. Open ones follow the product-question rule in SKILL.md: draft the comment for the ticket owner, show the user, post on approval.
+5. **Controls stay identical: how.** For a visual fix, say how you checked that the controls (usually English) render exactly as before, and check it **before any device run**: a side-by-side render or a snapshot test of the old asset or view against the new one. Reusing an existing shared style or component is a claim to check, not a proof: font, weight, icon and offsets must all match the old image. A difference found here is settled at the gate; found on the device, it costs a second capture run.
+6. **Other platform**: the result of the check below.
+7. **Flagged product, copy or design decisions**, decided and open. Open ones follow the product-question rule in SKILL.md: draft the comment for the ticket owner, show the user, post on approval.
 
 **Platform scope.** Fix only the platform the bug is on. Check whether the other platform has the same defect: read its code for the same cause first, and look on a device when the code cannot settle it. The ticket saying "not affected" is a claim to verify, not a result. If the other platform has it too, tell the user and ask: same ticket, or a new one.
 
@@ -36,7 +38,7 @@ Read at the start of Phase 2 when the ticket describes a defect, whatever its Ji
 ## Phase 4: Build
 
 - Worktree and device only for the affected platform (plus the other platform's device if the check above needs it).
-- Write the regression test first and watch it fail.
+- Write the regression test first and watch it fail. Run tests on this ticket's separate test device (see `devices.md`), not the capture device.
 - Stay on the cause. Nearby problems you notice become a proposed follow-up ticket.
 
 ## Phase 6: QA run

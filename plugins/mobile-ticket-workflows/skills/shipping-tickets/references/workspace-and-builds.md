@@ -7,6 +7,8 @@ Read at Phase 1 step 3, before creating a worktree or running a build. Exact pat
 - Repos: `H1-App-D2C-iOS`, `H1-App-D2C-Android`, shared `helfie-kmp`. Ticket branches base on `origin/main`.
 - One worktree per app repo, beside the main checkouts, named `<repo>-<key>`. Add the `helfie-kmp` worktree once the trace shows it is touched. Main checkouts stay clean on `main`.
 - Design docs, plans, the QA checklist and all evidence live in an `evidence/<KEY>/` folder beside the repos, never in the branch or the worktree.
+- The session may start in some other checkout or branch (for example a `production-main` worktree). Do not read code there for the ticket: create the ticket worktree from `origin/main` first and read code only in it.
+- **Start the first build in the background** as soon as the worktree exists, and keep reading or planning meanwhile. A first Debug build can take more than ten minutes. Build the test target in the background too, as soon as the regression test is written, so compile errors show early.
 
 ## Android
 
