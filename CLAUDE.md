@@ -42,11 +42,12 @@ Use the `superpowers:writing-skills` skill for guidance on authoring a good SKIL
 
 ## Required when adding or updating a plugin
 
-1. Validate it: `claude plugin validate ./plugins/<plugin-name>`.
-2. Register/update its entry in `.claude-plugin/marketplace.json`'s `plugins` array:
+1. **Bump `version` in the plugin's `plugin.json` on every change** that reaches `main` (semver: patch for fixes and wording, minor for new rules or behaviour, major for breaking changes). Installed copies update only when this version changes, so a change merged without a bump never reaches users. Keep the version in `plugin.json` only; don't also set `version` in the `marketplace.json` entry (`plugin.json` would win silently, and the two drift).
+2. Validate it: `claude plugin validate ./plugins/<plugin-name>`.
+3. Register/update its entry in `.claude-plugin/marketplace.json`'s `plugins` array:
    ```json
    { "name": "<plugin-name>", "source": "./plugins/<plugin-name>", "description": "..." }
    ```
-3. Update the **Available skills** table in `README.md` to list every skill the plugin provides.
+4. Update the **Available skills** table in `README.md` to list every skill the plugin provides.
 
-A plugin is not done until all three steps above are complete — a plugin directory that isn't registered in `marketplace.json` won't be installable, and one missing from the README won't be discoverable.
+A plugin is not done until all four steps above are complete — a change without a version bump never reaches installed users, — a plugin directory that isn't registered in `marketplace.json` won't be installable, and one missing from the README won't be discoverable.
