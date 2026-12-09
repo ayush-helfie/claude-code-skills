@@ -1,6 +1,6 @@
 # Devices
 
-Read at Phase 1 step 3, before creating, booting or driving any simulator or emulator, and pass its rules into every QA agent brief.
+Read at Phase 1 step 3, before creating, booting or driving any simulator or emulator.
 
 ## One simulator, one emulator, locked
 
@@ -16,27 +16,17 @@ Read at Phase 1 step 3, before creating, booting or driving any simulator or emu
 
 ## Driving
 
-- A Sonnet subagent drives through Maestro on both platforms; `adb` and `simctl` are only for setup, screenshots and recordings. One device and one account per agent.
+- A Sonnet subagent drives through Maestro on both platforms; `adb` and `simctl` are only for setup, screenshots and recordings. One device and one account per agent, briefed from `briefs.md`.
 - Every Maestro call gets a unique `--driver-host-port`. Check `maestro hierarchy` against a screenshot of the locked device before the first tap.
-- Forbid `clearState`, `clearKeychain` and uninstall in every brief; use a plain `launchApp`.
 
-## Capture briefs
-
-Logins and language switches cost more than the captures. Briefs use the template in `briefs.md`; before filling it:
-- **Check the data first.** Every account in the brief must meet the code condition that makes the case's UI show (see "Accounts" below). A brief with the wrong account is a wasted run.
+Logins and language switches cost more than the captures. When filling a brief:
 - **Order cases by account, then language,** so each account logs in once. Logging out can reset the app language, so finish every language on one account before switching.
-- **Point at reusable flows.** The Maestro environment script and the login and language-switch flows live in a shared place named in repo memory, not in a ticket's `evidence/` folder. Give their paths in the brief. If they do not exist yet, have the agent save what it builds there and add the path to repo memory.
+- **Point at reusable flows.** The Maestro environment script and the login and language-switch flows live in a shared place named in repo memory, not in a ticket's `evidence/` folder. If they do not exist yet, have the agent save what it builds there and add the path to repo memory.
 - **Say how to open the screen,** not only which screen: the entry path, and what to dismiss on the way (auto-popup sheets, banners). Before and after shots must be taken in the same state, or the difference has to be explained on the evidence page.
 
 ## Accounts
 
-- Match accounts to the code, not to API field names. Read the condition that shows the element under test (the view or cell that decides it, with file and line), then pick or create an account that meets exactly that condition. Note the condition and the matching accounts in repo memory for next time.
-- On dev and test environments only, sign up a fresh random number per device (the rule and fixed OTP are in repo memory). Never on beta, staging or production.
-- Create those accounts with the sign-up API in repo memory, not the app's sign-up screens, unless sign-up is under test.
+- Match accounts to the code, not to API field names. Before any brief, read the condition that shows the element under test (the view or cell that decides it, with file and line; for example a button shown only when `status == INACTIVE`), then pick or create an account that meets exactly that condition. A brief with the wrong account is a wasted run. Note the condition and the matching accounts in repo memory.
+- On dev and test environments only, sign up a fresh random number per device (the rule and fixed OTP are in repo memory), with the sign-up API in repo memory rather than the app's screens unless sign-up is under test. Never on beta, staging or production.
 - A ticket reported on staging: reproduce on the dev or test flavour first with a fresh account. Only if it does not show there, ask the user for a staging account; do not sign up for one.
 - A bug that needs two devices on one account: this ticket's one device plays the device under test; stand in for the other with the API call it would make. If that cannot work, ask the user before creating a second device, and lock it too.
-
-## Troubleshooting
-
-- Emulator frozen at "QEMU2 main loop" after a crash: it is waiting on an invisible crash-report consent dialog. Kill it, move the emulator crash database aside, relaunch with `-no-audio`. Do not wipe the AVD.
-- To show the user a simulator window on Xcode 27, open `DeviceHub.app` inside Xcode.

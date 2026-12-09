@@ -1,26 +1,21 @@
 # QA and evidence
 
-Read at the start of Phase 6. It covers Phases 6, 7 and 8. The device rules in `devices.md` apply to every QA agent.
+Read at the start of Phase 6; it covers Phases 6, 7 and 8. Every agent follows `devices.md` and is briefed from `briefs.md`.
 
 ## Phase 6: QA run
 
-- Per platform in parallel, a Sonnet QA agent reads the QA checklist and drives the locked device through Maestro. Write its brief from the template in `briefs.md`; the evidence reviewer in Phase 7 uses the template there too.
-- Screenshots: the few that prove each case, not every screen.
-- Recordings: one short, to-the-point recording per flow. iOS `xcrun simctl io <udid> recordVideo --codec=h264` (stop with `kill -INT`); Android `adb -s <serial> shell screenrecord`.
-- Open every screenshot yourself before labelling it.
+- Per platform in parallel, a Sonnet QA agent reads the QA checklist and drives the locked device through Maestro.
+- Screenshots: the few that prove each case. Recordings: one short recording per flow. Open every screenshot yourself before labelling it.
 
 **AC matrix:** one row per acceptance criterion and blast-radius case, with two proofs each:
 - device: PASS or FAIL per platform, with the screenshot or recording;
 - code: the file and line (or test) that makes it true.
 
-A case passes only with a device run. A flaky flow is fixed and run again. If a state truly cannot be reached on a device, label it "not verified on device" and say why.
+A case passes only with a device run; "unit tests cover it" is not a device pass. A flaky flow is fixed and run again. If a state truly cannot be reached on a device, label it "not verified on device" and say why.
 
 ## Phase 7: independent evidence review
 
-- Dispatch a fresh agent that has not seen the code or the plan.
-- Give it the screenshots and frames extracted from the recordings (one every second or two).
-- Ask it to check everything on screen, not only the feature and the happy path: UI text, truncation, alignment, wrong language, stray states, anything odd in the surroundings.
-- Its output is a list titled "Worth your eye".
+Dispatch the evidence reviewer from `briefs.md`. Its output is the "Worth your eye" list.
 
 ## Phase 8: evidence Artifact
 

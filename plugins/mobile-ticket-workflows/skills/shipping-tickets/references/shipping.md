@@ -20,11 +20,11 @@ Read at the start of Phase 9, after the user has approved the evidence in this s
 - One comment in HTML (`addOrEditJiraIssueComment`, `contentFormat: "html"`): a table of AC × iOS × Android × evidence, then the draft PR links as full URLs.
 - The Artifact is private, so the evidence column points at screenshots attached to the ticket, one per case that proves it.
 - Attach with the connector's `uploadAttachmentToJiraIssue` (run the returned upload command, then call again with the `fileId`). Embed with a `media-single` figure carrying the `fileId`; do not also pass `inlineFileId`.
-- Pass `commentId` to edit your own comment instead of adding a second. `acli` can list and delete duplicate attachments; it cannot upload.
+- Pass `commentId` to edit your own comment instead of adding a second.
 
 ## 3. Status
 
-- Transition to Dev Complete (some views show it as Development Complete; use the transition the ticket offers). Transitions go one hop at a time: Open → To Do → In Progress → Dev Complete. Use the transition ids saved in repo memory; if none are saved, list the ticket's available transitions once, then save each hop's id there.
+Transition to Dev Complete, one hop at a time with the saved ids (SKILL.md Phase 1 step 1).
 
 ## 4. Cleanup
 

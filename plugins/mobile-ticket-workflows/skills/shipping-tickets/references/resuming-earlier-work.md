@@ -34,10 +34,10 @@ If the user asks for more work on a finished ticket, each transition needs their
 
 ## Rules while continuing
 
-- **Approvals do not carry over.** Every gate is asked again in this session, showing the existing output (for example the existing evidence) rather than redoing it.
+- **Gates are asked again** in this session, showing the existing output (for example the existing evidence) rather than redoing it.
 - **Reuse output, redo what has no record.** Existing code and device proofs can be reused. A phase with no record of its output (no review findings, no "Worth your eye" list, no plan) is done again.
 - **Worktrees.** A branch already checked out elsewhere: use that worktree only after the user confirms it is free. Never add a second worktree for the same branch. Not free, or no answer: read the branch by ref only (`git diff origin/main...<branch>`) and wait.
 - **Devices.** A simulator or emulator left by an earlier session of this ticket: reuse it only after the user confirms it is free, then write the lock. Otherwise create new ones with a suffix (`-2`).
-- **Open PRs.** They do not make the ticket Dev Complete. That still needs this session's evidence approval and the Jira evidence comment. Push to the existing branches; do not open second PRs.
+- **Open PRs.** Push to the existing branches; do not open second PRs.
 - **Failing checks** on an existing PR that need a GitHub write to clear (a label, a re-run): report them to the user; do not change the PR yourself.
 - **Cleanup at the end:** remove only what this session created or was told to take over. Ask before removing anything that predates the session.

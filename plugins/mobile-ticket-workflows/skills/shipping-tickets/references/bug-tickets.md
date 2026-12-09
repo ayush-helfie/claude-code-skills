@@ -1,6 +1,6 @@
 # Bug tickets
 
-Read at the start of Phase 2 when the ticket describes a defect, whatever its Jira type. It replaces `reading-and-requirements.md` and `planning.md`, and changes Phases 4, 6, 8 and 9 as listed below. Everything else in SKILL.md applies unchanged: In Progress, the T-shirt size question, device lock, code review, independent evidence review, the evidence gate, draft PRs, Dev Complete, cleanup. Where a repo memory note disagrees with this file (for example about when to capture before-shots), this file wins.
+Read at the start of Phase 2 when the ticket describes a defect, whatever its Jira type. It replaces `reading-and-requirements.md` and `planning.md`, and changes Phases 4, 6, 8 and 9 as listed below. Everything else in SKILL.md applies unchanged. Where a repo memory note disagrees with this file (for example about when to capture before-shots), this file wins.
 
 ## Phase 2: Read, then reproduce
 
@@ -9,8 +9,8 @@ Read at the start of Phase 2 when the ticket describes a defect, whatever its Ji
 **Output — bug sheet:** expected result, actual result, steps, and the exact environment: platform, device model, screen size, OS version, build flavour and commit, app language, account state.
 
 **Reproduce it yourself. Always, even when QA attached before-shots.**
-- Match the ticket's environment on this ticket's locked device: same screen size and density, OS level, language, build flavour. Tickets usually give pixels only: take density, navigation mode and font scale from the named device's real spec and from QA's screenshot, and state what you assumed. A bug that depends on screen size will not show on a default device; create the simulator or AVD to the ticket's dimensions.
-- Pick the account by the code's condition, not by what an API field seems to say: read the code that decides whether the affected element shows (for example a cell that shows a button only when `status == INACTIVE`), then check candidate accounts against that exact condition. Do this before briefing a capture agent, and brief it from `briefs.md`.
+- Match the ticket's environment on this ticket's locked device: same screen size and density, OS level, language, build flavour. Tickets usually give pixels only: take density, navigation mode and font scale from the named device's real spec and from QA's screenshot, and state what you assumed. A bug that depends on screen size will not show on a default device; create the simulator or AVD to the ticket's dimensions. A screenshot or unit test does not replace this device repro.
+- Pick the account by the code's condition (`devices.md`, "Accounts") before briefing a capture agent from `briefs.md`.
 - Capture a "before" screenshot and a short recording of the failing path, from the code as it is on `origin/main`. Capture every variant the QA cases will need (all app languages for a localisation ticket) in this first pass.
 - **Write the regression test in parallel with the device repro**, as soon as the code read names a suspect. A test that fails on `origin/main` for that reason proves the root cause: show the fix plan then, marked "device repro still running". If the device later disagrees, the device wins.
 - Add temporary logs tagged `<KEY>-TMP` along the suspect path and record what actually happens: inputs, state, responses, measured sizes.
@@ -39,7 +39,7 @@ Read at the start of Phase 2 when the ticket describes a defect, whatever its Ji
 ## Phase 4: Build
 
 - Worktree and device only for the affected platform (plus the other platform's device if the check above needs it).
-- Write the regression test first and watch it fail. Run tests on this ticket's separate test device (see `devices.md`), not the capture device.
+- Write the regression test first and watch it fail. While a capture agent uses the device, run tests on this ticket's test device (`devices.md`).
 - Stay on the cause. Nearby problems you notice become a proposed follow-up ticket.
 
 ## Phase 6: QA run
