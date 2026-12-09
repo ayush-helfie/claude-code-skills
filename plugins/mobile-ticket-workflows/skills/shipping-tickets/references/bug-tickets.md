@@ -14,7 +14,7 @@ Phase 2, when the ticket describes a defect, whatever its type. Replaces `readin
 - **Write the regression test in parallel** once the code read names a suspect. Failing on `origin/main` for that reason proves the root cause: show the fix plan marked "device repro still running". If the device disagrees later, the device wins.
 - Add `<KEY>-TMP` logs on the suspect path; record inputs, state, responses, measured sizes.
 - **Skip logs** only for a purely visual bug, after the code confirms no logic, data or state is involved; put that and its file:line in the fix plan. Measure from the view hierarchy instead (Android `uiautomator dump`, iOS `maestro hierarchy`), bounds before and after.
-- Intermittent: try ten times, then force the race (throttled/offline network, `<KEY>-TMP` delay, backgrounding) before calling it unreproducible.
+- Intermittent: try at least ten times, then force the race (throttled/offline network, `<KEY>-TMP` delay, backgrounding) before calling it unreproducible.
 - Can't reproduce: stop, report what you matched and tried; never fix blind. Already fixed on `origin/main`: name the commit and PR, stop.
 - Dry run: root cause from the code read, labelled a hypothesis with the fix plan.
 
@@ -28,7 +28,7 @@ Phase 2, when the ticket describes a defect, whatever its type. Replaces `readin
 4. **QA cases**: ticket steps as case 1, plus every language, screen size, state and screen sharing the changed code. For a one-language layout fix, other languages are controls that must look unchanged.
 5. **Controls identical: how.** Visual fix: before any device run, prove controls (usually English) render as before via side-by-side render or snapshot of old vs new. A reused shared style is a claim, not proof: font, weight, icon, offsets must match. Caught here, it's settled at the gate; caught on device, it costs a re-capture.
 6. **Other platform**: the check's result.
-7. **Product, copy or design decisions**, decided and open; open ones follow `planning.md` "Open product points".
+7. **Product, copy or design decisions**, decided and open. Open ones: draft one Jira comment to the ticket owner (the reporter unless the ticket says otherwise; if that is the user, the product person on the decision page), mentioned by account id; show the user, post only on approval. Until answered, the code only stays crash-safe and behaves as today.
 
 **Platform scope:** fix only the affected platform. Check the other for the same cause in code, on a device if code can't settle it; "not affected" in the ticket is a claim. Also affected: ask the user, same ticket or new.
 

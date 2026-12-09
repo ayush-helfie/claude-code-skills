@@ -18,7 +18,7 @@ Phase 3 (feature).
 5. **Flagged product decisions**: decided (by whom) and open.
 
 ## Open product points
-- Draft one short Jira comment: what's unclear, what we need, which AC it blocks. Address the ticket owner (the reporter, or if the reporter is the user, the product person on the PRD or decision page; ask if unclear), mentioned by account id.
+- Draft one short Jira comment: what's unclear, what we need, which AC it blocks. Address the ticket owner (the reporter unless the ticket says otherwise, or if the reporter is the user, the product person on the PRD or decision page; ask if unclear), mentioned by account id.
 - Show the user with the mention visible; post only on approval. Take the mention syntax from the comment tool's description and confirm the posted mention is real.
 - Build everything else meanwhile. The unanswered case must only be crash-safe and otherwise behave as the app does today: no new badge, text or filter rule.
 - No "as today" to fall back on (a new feature)? Don't pick: put that choice and its options in the comment and leave that piece unbuilt.

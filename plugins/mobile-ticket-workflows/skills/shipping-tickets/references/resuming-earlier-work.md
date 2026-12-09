@@ -24,7 +24,7 @@ Setup waits for the answer; reading doesn't.
 ## Work not under this key
 - **Merged PRs** (this key, sub-task, sibling, epic): done; don't redo. New work on a new branch from `origin/main`; if the old worktree holds `<repo>-<key>`, ask to remove it or use a suffix.
 - **Uncommitted code for this ticket in another worktree:** list the files; never commit, stash, move or edit there. Ask: stack on that branch, wait for merge, or start separately. Read the working files read-only (a ref read misses uncommitted code).
-- **Depends on unmerged sibling work:** ask which branch to base on.
+- **Depends on unmerged sibling work:** ask which branch to base on; don't pick `origin/main` or the sibling branch yourself.
 - **Non-draft PRs:** leave their state; push only after the user confirms.
 
 ## While continuing

@@ -39,12 +39,12 @@ Always wait for the user:
 
 Silence, others' deadlines and earlier sessions' approvals are not approval. Gates that arise together go in one message.
 
-Jira writes are only: the transitions above, the size, approved product-question comments, one evidence comment per ticket (with its screenshots). Never reply to others on the ticket; tell the user.
+Jira writes are only: the transitions above, the size, approved product-question comments, one evidence comment per ticket (with its screenshots and trimmed recordings). Never reply to others on the ticket; tell the user.
 
 ## Phases
 
 ### 1. Start
-In the first message after fetching, in parallel: step 0, step 2, and Phase 2's reading.
+In the first message after fetching, in parallel: step 0, step 2, and Phase 2's reading. Nothing waits on anything else unless a step says so.
 
 0. Earlier work: `git fetch origin` in each repo, then search every key spelling (`HD-1234`, `hd-1234`, `hd1234`) plus the keys of sub-tasks, linked tickets, the parent epic and any dependency the description names, across:
    - ticket status, assignee, size;
@@ -64,7 +64,7 @@ In the first message after fetching, in parallel: step 0, step 2, and Phase 2's 
 `references/planning.md`. **REQUIRED SUB-SKILL:** `superpowers:brainstorming` with the requirements sheet; the plan has the reference's five sections. Its approval is the "Design and plan" gate.
 
 ### 4. Build
-- KMP first when both apps need it, then iOS and Android in parallel subagents on disjoint files.
+- Maximise parallel work: KMP first when both apps need it, then iOS and Android in parallel subagents on disjoint files. Sequence only true dependencies.
 - Stay in scope. Commit locally; push nothing.
 - Before review, `grep -r "<KEY>-TMP"` returns nothing.
 - A missed requirement is fixed, not negotiated: fix both platforms, re-run review and affected QA cases, tell the user.

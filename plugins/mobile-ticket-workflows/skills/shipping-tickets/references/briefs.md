@@ -10,7 +10,7 @@ Device: <name, UDID or serial>, locked in ~/.claude/device-locks/<KEY>.md. Maest
   Before the first tap, check `maestro hierarchy` against a screenshot of this device.
 Build: <installed build path and commit>.
 Shared flows: env <path>, login <path>, language switch <path>.
-Forbidden: clearState, clearKeychain, uninstall; booting, wiping or killing any other device; shutdown all, killall. Use a plain launchApp.
+Forbidden: clearState, clearKeychain, uninstall; touching any other device (boot, install, wipe, kill); shutdown all, killall. Use a plain launchApp.
 Cases, in order (one login per account, all languages before switching account):
   <account> (meets <code condition, file:line>):
     <language>: <case id> — open by <entry path; dismiss X>, capture <screenshot/recording> to <evidence path>

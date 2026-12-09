@@ -6,7 +6,7 @@ Phase 1 step 3, before any worktree or build. Exact paths and credentials: `MEMO
 - `H1-App-D2C-iOS`, `H1-App-D2C-Android`, shared `helfie-kmp`; branches base on `origin/main`.
 - One worktree per app repo beside the main checkouts, named `<repo>-<key>`; add `helfie-kmp` once the trace shows it's touched. Main checkouts stay clean on `main`.
 - Never read ticket code in the session's starting checkout (e.g. `production-main`); create the worktree from `origin/main` first.
-- Design docs, plans, QA checklist and evidence go in `evidence/<KEY>/` beside the repos, never in the branch.
+- Design docs, plans, QA checklist and evidence go in `evidence/<KEY>/` beside the repos, never in the branch or the worktree.
 - Start the first build in the background immediately (a first Debug build can exceed ten minutes); build the test target in the background as soon as the regression test exists.
 - Build with the flags the ticket's screens need (listed in repo memory, e.g. the localisation flag). Bug: keep the `origin/main` build in `evidence/<KEY>/builds/before/` so a missing before shot is a reinstall.
 
