@@ -16,10 +16,13 @@ A [Claude Code](https://claude.com/claude-code) plugin marketplace: a collection
 
 ## Getting updates automatically
 
-Auto-update is off by default for third-party marketplaces. Turn it on once: run `/plugin`, open **Marketplaces**, select `claude-code-skills`, and enable auto-update. Claude Code then picks up each new plugin version automatically. To update by hand instead:
+Auto-update is off by default for third-party marketplaces. Turn it on once: run `/plugin`, open **Marketplaces**, select `claude-code-skills`, and enable auto-update. Claude Code then picks up each new plugin version automatically.
+
+To update by hand instead, run both commands, then restart Claude Code. The first one only refreshes the marketplace's list of plugins; the second one updates your installed copy:
 
 ```
-/plugin marketplace update claude-code-skills
+claude plugin marketplace update claude-code-skills
+claude plugin update <plugin-name>@claude-code-skills
 ```
 
 ## Available skills
