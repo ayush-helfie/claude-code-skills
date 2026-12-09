@@ -6,9 +6,11 @@ Read before dispatching any capture, QA or evidence-review agent. Fill every fie
 
 ```
 Device: <name, UDID or serial>, locked in ~/.claude/device-locks/<KEY>.md. Maestro --driver-host-port <port>.
+  Address it explicitly every call (adb -s <serial>, simctl <udid>, maestro --device <id>); never "the booted one".
+  Before the first tap, check `maestro hierarchy` against a screenshot of this device.
 Build: <path to the installed build, and its commit>.
 Shared flows: env <path>, login <path>, language switch <path> (from repo memory).
-Forbidden: clearState, clearKeychain, uninstall, any other device. Use a plain launchApp.
+Forbidden: clearState, clearKeychain, uninstall; booting, wiping or killing any other device; shutdown all, killall. Use a plain launchApp.
 Cases, in this order (one login per account, all languages before switching account):
   <account> (meets <code condition, file:line>):
     <language>: <case id> — open by <entry path; dismiss X>, capture <screenshot/recording> to <evidence path>

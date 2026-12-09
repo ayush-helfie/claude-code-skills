@@ -14,7 +14,7 @@ Fetch the issue first. What the ticket describes picks the path; the Jira type i
 | Ticket type | Scope | Phases 2-3 |
 |---|---|---|
 | Feature, story, extension | **Both iOS and Android** | Read everything, then brainstorm the plan |
-| Bug, QA defect | The affected platform, with a check of the other | `references/bug-tickets.md` instead; it also adjusts Phases 4, 6, 8 and 9 |
+| Bug, QA defect | The affected platform, with a check of the other | Read `references/bug-tickets.md` at Phase 2 and follow it instead; it also adjusts Phases 4, 6, 8 and 9 |
 
 Read each phase's reference when the phase starts, not earlier, and do not start the phase without it. Exact accounts, paths and credentials live in the platform repos' memory, not in this skill.
 
@@ -25,7 +25,7 @@ Read each phase's reference when the phase starts, not earlier, and do not start
 Already approved; do them without asking:
 - Move the ticket to **In Progress** at the start, when its status is Open or To Do and it is assigned to the user.
 - Move it to **Dev Complete** (or Development Complete, whichever transition the ticket offers; never "In Review") at Phase 9, only after this session's evidence approval, with the draft PRs open and the Jira evidence comment posted. Open PRs alone never make it Dev Complete.
-- Fix review findings that are in scope **and** caused by our change, and small, obviously correct fixes inside the ticket.
+- Fix review findings that are in scope **and** caused by our change, and small, obviously correct fixes inside the feature (for a bug, only on the cause).
 
 These always wait for the user:
 

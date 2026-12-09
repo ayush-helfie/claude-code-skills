@@ -30,7 +30,7 @@ Read at the start of Phase 2 when the ticket describes a defect, whatever its Ji
 4. **QA cases**: the ticket's own steps as case 1, plus blast radius: every other language, screen size, state and screen that shares the changed code. For a layout fix made for one language, the other languages are controls that must look unchanged.
 5. **Controls stay identical: how.** For a visual fix, say how you checked that the controls (usually English) render exactly as before, and check it **before any device run**: a side-by-side render or a snapshot test of the old asset or view against the new one. Reusing an existing shared style or component is a claim to check, not a proof: font, weight, icon and offsets must all match the old image. A difference found here is settled at the gate; found on the device, it costs a second capture run.
 6. **Other platform**: the result of the check below.
-7. **Flagged product, copy or design decisions**, decided and open. Open ones follow the product-question rule in SKILL.md: draft the comment for the ticket owner, show the user, post on approval.
+7. **Flagged product, copy or design decisions**, decided and open. Open ones follow "Open product points" in `planning.md` (read that section): draft the comment for the ticket owner, show the user, post on approval.
 
 **Platform scope.** Fix only the platform the bug is on. Check whether the other platform has the same defect: read its code for the same cause first, and look on a device when the code cannot settle it. The ticket saying "not affected" is a claim to verify, not a result. If the other platform has it too, tell the user and ask: same ticket, or a new one.
 

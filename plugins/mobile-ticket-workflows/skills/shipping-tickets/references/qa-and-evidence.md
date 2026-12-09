@@ -1,6 +1,6 @@
 # QA and evidence
 
-Read at the start of Phase 6; it covers Phases 6, 7 and 8. Every agent follows `devices.md` and is briefed from `briefs.md`.
+Read at the start of Phase 6; it covers Phases 6, 7 and 8. QA starts after the review fixes, on the reviewed code. Agents never read `devices.md`: brief them from `briefs.md`, which carries its rules.
 
 ## Phase 6: QA run
 
