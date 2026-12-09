@@ -1,24 +1,17 @@
 # Reading and requirements
 
-Read at the start of Phase 2.
+Phase 2 (feature).
 
-## What to read, in full and in parallel
-
-- The ticket and every ticket comment.
-- Its sub-tasks and linked tickets (the app work may live in a sub-task).
-- The parent epic.
-- The PRD and every PRD page comment.
-- Each linked Confluence page and its comments.
-- The designs. If the PRD says there are none, record that.
-- Attachments on the ticket and images on the pages. The Jira connector does not return attachment content, and Figma may not be reachable: list each file you could not open and ask the user to drop it into `evidence/<KEY>/`. Do not proceed as if you had seen it.
-
-Product answers also arrive as edits to a page's body, not only as comments. Note each page's version and last editor, and re-check both before each later gate.
-
-Confluence page comments are not returned with the page. Search for them (`type = comment AND container = <pageId>`), then read each long one in full. Zero comments is a finding; state it.
+## Read in full, in parallel
+- Ticket and every comment; sub-tasks and linked tickets (app work may live in a sub-task); parent epic.
+- PRD and every page comment; each linked Confluence page and its comments.
+- Designs; if the PRD says none, record that.
+- Attachments and page images. The Jira connector returns no attachment content and Figma may be unreachable: list what you couldn't open, ask the user to drop it in `evidence/<KEY>/`, and don't act as if you'd seen it.
+- Confluence comments aren't returned with the page: search `type = comment AND container = <pageId>` and read long ones in full. Zero comments is a finding; state it.
+- Answers also arrive as page-body edits: note each page's version and last editor, re-check before each later gate.
 
 ## Requirements sheet
-
-1. **Acceptance criteria**, numbered, each with its source. The ticket's own ACs set the scope. When the PRD covers several stories, the other stories are context and blast radius, not work for this ticket.
-2. **Reconciliations.** Where the ticket's context and its ACs disagree, the AC wins. Where a later comment from the ticket owner or design changes the PRD body, the comment wins. Where the epic and the ticket disagree on scope, the ticket's ACs win; list it, and include it in the product question if the epic calls the work out of scope. List each one with what changed.
-3. **Open product points.** Anything the documents do not answer, including placeholders left in the PRD and ACs that only hold if the backend sends something. These are never yours to decide, not even as "default unless you object".
-4. **One platform already complies.** Check both apps on `origin/main` against each AC. A platform that already meets them gets QA cases and evidence but no code change and no PR; say so in the plan.
+1. **Acceptance criteria**, numbered, with sources. The ticket's ACs set scope; other PRD stories are context and blast radius.
+2. **Reconciliations**, each with what changed: AC beats ticket context; a later owner or design comment beats the PRD body; ticket ACs beat the epic on scope (if the epic calls it out of scope, add that to the product question).
+3. **Open product points**: anything unanswered, PRD placeholders, ACs that depend on the backend. Never yours to decide, not even "default unless you object".
+4. **Already compliant platform**: check both apps on `origin/main` per AC. A compliant platform gets QA cases and evidence, no code and no PR; say so in the plan.

@@ -1,33 +1,20 @@
 # QA and evidence
 
-Read at the start of Phase 6; it covers Phases 6, 7 and 8. QA starts after the review fixes, on the reviewed code. Agents never read `devices.md`: brief them from `briefs.md`, which carries its rules.
+Phases 6-8. QA starts after review fixes. Brief every agent from `briefs.md`.
 
 ## Phase 6: QA run
+- Per platform in parallel, a Sonnet agent runs the QA checklist on the locked device through Maestro.
+- **Recordings are blocking:** every flow has a screen recording on each platform. A flow without one is not done, and the evidence gate cannot be reached without it.
+- **Screenshots:** every case has the shot(s) that show its expected result, and nothing else: no duplicates, transitions, loading frames or unrelated screens. Open every screenshot yourself before labelling it.
+- **Trim before use:** cut each recording to the part that shows the evidence (e.g. `ffmpeg -ss <start> -to <end>`), dropping setup, login and idle time. Only trimmed recordings go on the Artifact or Jira; raw files stay in `evidence/<KEY>/`.
+- **AC matrix**: one row per AC and blast-radius case, with a device proof (PASS/FAIL per platform, screenshot and recording) and a code proof (file:line or test).
+- Only a device run passes a case; "unit tests cover it" doesn't. Fix and re-run flaky flows. A truly unreachable state is labelled "not verified on device", with why.
 
-- Per platform in parallel, a Sonnet QA agent reads the QA checklist and drives the locked device through Maestro.
-- Screenshots: the few that prove each case. Recordings: one short recording per flow. Open every screenshot yourself before labelling it.
-
-**AC matrix:** one row per acceptance criterion and blast-radius case, with two proofs each:
-- device: PASS or FAIL per platform, with the screenshot or recording;
-- code: the file and line (or test) that makes it true.
-
-A case passes only with a device run; "unit tests cover it" is not a device pass. A flaky flow is fixed and run again. If a state truly cannot be reached on a device, label it "not verified on device" and say why.
-
-## Phase 7: independent evidence review
-
-Dispatch the evidence reviewer from `briefs.md`. Its output is the "Worth your eye" list.
+## Phase 7: evidence review
+Dispatch the evidence reviewer from `briefs.md`; it returns "Worth your eye".
 
 ## Phase 8: evidence Artifact
-
-One private Claude Artifact, in this order:
-1. Open product points still unanswered, if any.
-2. AC matrix.
-3. Screenshots and recordings in a case × platform grid.
-4. "Worth your eye".
-5. Flagged product decisions, decided and open.
-6. What the evidence does not prove.
-
-- Re-encode recordings to about 540 px wide and under 15 MB each for the page; keep the raw files in `evidence/<KEY>/`.
-- Send the link and wait. Ask the T-shirt size again here if it is still unanswered.
-- Changes requested: fix, re-review the changed code, re-run the affected cases, update the same Artifact, ask again.
-- A follow-up with no visual change (refactor, rename): tests are enough; do not re-shoot.
+One private Claude Artifact, in order: unanswered product points; AC matrix; screenshots and recordings in a case × platform grid; "Worth your eye"; product decisions, decided and open; what the evidence doesn't prove.
+- Trimmed recordings re-encoded to ~540 px wide and under 15 MB.
+- Send the link and wait. Ask the T-shirt size again if still unset.
+- Changes requested: fix, re-review the changed code, re-run affected cases, update the same Artifact, ask again. No visual change (refactor, rename): tests suffice, no re-shoot.

@@ -1,32 +1,24 @@
 # Shipping
 
-Read at the start of Phase 9, after the user has approved the evidence in this session.
+Phase 9, only after this session's evidence approval.
 
 ## 1. Pull requests
+- Push and open one **draft** PR per ticket per repo. Never mark ready or request reviewers. Other tickets' work goes on their own branches.
+- Body: exactly the `Helfie-Platform/.github` `pull_request_template.md` (Ticket link, User-Facing Changes, Technical Changes, Feature Flags, Risks; "None" if empty), fetched with `gh api`, then `gh pr create --draft --body`.
+- Report PRs as full plain URLs, never `[#123](...)`.
+- Out-of-ticket review findings: recommend a follow-up ticket; in this PR only if the user says "fix here".
 
-- Push, then open one **draft** PR per ticket per repo touched. Never mark ready, never request reviewers. Work that belongs to another ticket goes to its own branch.
-- Body: exactly the org template from `Helfie-Platform/.github` (`pull_request_template.md`): Ticket link, User-Facing Changes, Technical Changes, Feature Flags, Risks; "None" for empty sections. Fetch it with `gh api` before `gh pr create --draft --body`.
-- Report PRs to the user as full plain URLs, never `[#123](...)`.
-- Review findings outside the ticket: recommend a follow-up ticket; they enter this PR only when the user says "fix here".
-
-### When `helfie-kmp` is touched
-
-- Open all three PRs as drafts: KMP, iOS, Android. Each app PR's body links the KMP PR and says, under Risks, that it depends on that unreleased KMP change and that the KMP pin is not yet updated.
-- The local-path KMP wiring used for building is never committed, so app PR CI may fail until the pin is updated. Say so in the PR body; do not work around it.
-- The rest is the user's call, step by step: they mark the KMP PR ready and get it merged; only when they say so, update the KMP pin in both app PRs; they then get the app PRs merged. Never mark a PR ready, merge, cut a release or bump a pin on your own.
+**When `helfie-kmp` is touched:** three draft PRs (KMP, iOS, Android). Each app PR links the KMP PR and states under Risks that it depends on that unreleased change and the pin isn't updated, so CI may fail (the local-path wiring is never committed; don't work around it). Then the user marks KMP ready and merges it; only on their word, bump the pin in both app PRs. Never mark ready, merge, release or bump a pin yourself.
 
 ## 2. Jira evidence comment
-
-- One comment in HTML (`addOrEditJiraIssueComment`, `contentFormat: "html"`): a table of AC × iOS × Android × evidence, then the draft PR links as full URLs.
-- The Artifact is private, so the evidence column points at screenshots attached to the ticket, one per case that proves it.
-- Attach with the connector's `uploadAttachmentToJiraIssue` (run the returned upload command, then call again with the `fileId`). Embed with a `media-single` figure carrying the `fileId`; do not also pass `inlineFileId`.
-- Pass `commentId` to edit your own comment instead of adding a second.
+- One HTML comment (`addOrEditJiraIssueComment`, `contentFormat: "html"`): AC × iOS × Android × evidence table, then the PR URLs.
+- The Artifact is private, so the dev evidence is attached to the ticket: the screenshots covering every case and the trimmed recording of every flow (Phase 6 rules; no junk, no untrimmed recordings). Evidence cells name them.
+- Attach via `uploadAttachmentToJiraIssue` (run the returned upload command, call again with the `fileId`); embed as a `media-single` figure with that `fileId`, without `inlineFileId`.
+- Edit your own comment with `commentId` rather than adding another.
 
 ## 3. Status
-
-Transition to Dev Complete, one hop at a time with the saved ids (SKILL.md Phase 1 step 1).
+Dev Complete, one hop at a time (SKILL.md Phase 1 step 1).
 
 ## 4. Cleanup
-
-- Remove the worktrees this session created, shut down **and delete** the ticket's simulator and emulator, remove the lock file. Branches are pushed and evidence is in `evidence/<KEY>/`, so nothing is lost.
-- Anything that predates this session and was not handed to you: ask before removing.
+- Remove this session's worktrees, shut down **and delete** the ticket's simulator and emulator, remove the lock file.
+- Ask before removing anything older than this session that wasn't handed to you.

@@ -1,60 +1,52 @@
 # Bug tickets
 
-Read at the start of Phase 2 when the ticket describes a defect, whatever its Jira type. It replaces `reading-and-requirements.md` and `planning.md`, and changes Phases 4, 6, 8 and 9 as listed below. Everything else in SKILL.md applies unchanged. Where a repo memory note disagrees with this file (for example about when to capture before-shots), this file wins.
+Phase 2, when the ticket describes a defect, whatever its type. Replaces `reading-and-requirements.md` and `planning.md` and adjusts Phases 4, 6, 8, 9 below; the rest of SKILL.md applies. Beats any conflicting repo memory note.
 
 ## Phase 2: Read, then reproduce
+**Read in full:** ticket, comments, attachments (open QA's screenshots and recordings yourself), linked tickets, any cited AC or product doc. Can't fetch attachments? Say so, ask for them in `evidence/<KEY>/`, and don't act as if seen.
 
-**Read in full:** the ticket, every comment, every attachment (open QA's screenshots and recordings yourself), linked tickets, and any acceptance criterion or product doc the ticket cites. If no tool you have can fetch attachment content, say so and ask the user to drop the files into `evidence/<KEY>/`; do not proceed as if you had seen them.
+**Bug sheet:** expected, actual, steps, exact environment (platform, device model, screen size, OS, build flavour and commit, language, account state).
 
-**Output — bug sheet:** expected result, actual result, steps, and the exact environment: platform, device model, screen size, OS version, build flavour and commit, app language, account state.
-
-**Reproduce it yourself. Always, even when QA attached before-shots.**
-- Match the ticket's environment on this ticket's locked device: same screen size and density, OS level, language, build flavour. Tickets usually give pixels only: take density, navigation mode and font scale from the named device's real spec and from QA's screenshot, and state what you assumed. A bug that depends on screen size will not show on a default device; create the simulator or AVD to the ticket's dimensions. A screenshot or unit test does not replace this device repro.
-- Pick the account by the code's condition (`devices.md`, "Accounts") before briefing a capture agent from `briefs.md`.
-- Capture a "before" screenshot and a short recording of the failing path, from the code as it is on `origin/main`. Capture every variant the QA cases will need (all app languages for a localisation ticket) in this first pass.
-- **Write the regression test in parallel with the device repro**, as soon as the code read names a suspect. A test that fails on `origin/main` for that reason proves the root cause: show the fix plan then, marked "device repro still running". If the device later disagrees, the device wins.
-- Add temporary logs tagged `<KEY>-TMP` along the suspect path and record what actually happens: inputs, state, responses, measured sizes.
-- **Skipping logs** is allowed only for a purely visual bug, and only after reading the code confirms that no logic, data or state is involved. Write that classification and the file and line it rests on into the fix plan. Measure a visual bug from the view hierarchy instead (Android `uiautomator dump`, iOS `maestro hierarchy`): the bounds of the affected views, before and after.
-- Intermittent bug: try at least ten times, then force the suspected race (throttled or offline network, a `<KEY>-TMP` delay at the suspect point, backgrounding at the critical moment) before calling it not reproducible.
-- Cannot reproduce: stop and tell the user what you matched and what you tried. Never fix blind. If it does not reproduce because the fix is already on `origin/main`, say which commit and PR, and stop.
-- Dry run: you cannot reproduce. Give the root cause from the code read and label it and the fix plan a hypothesis, to be confirmed by reproduction.
+**Reproduce it yourself, always**, even when QA attached before shots:
+- Match the environment on the locked device: screen size and density, OS, language, flavour. Tickets give pixels only: take density, navigation mode and font scale from the named device's spec and QA's screenshot; state assumptions. Size-dependent bugs need a simulator/AVD built to the ticket's dimensions. A screenshot or unit test doesn't replace this.
+- Pick the account by the code condition (`devices.md` "Accounts") before briefing from `briefs.md`.
+- Capture before screenshot and recording from `origin/main`, every variant QA will need (all languages for a localisation bug) in this first pass.
+- **Write the regression test in parallel** once the code read names a suspect. Failing on `origin/main` for that reason proves the root cause: show the fix plan marked "device repro still running". If the device disagrees later, the device wins.
+- Add `<KEY>-TMP` logs on the suspect path; record inputs, state, responses, measured sizes.
+- **Skip logs** only for a purely visual bug, after the code confirms no logic, data or state is involved; put that and its file:line in the fix plan. Measure from the view hierarchy instead (Android `uiautomator dump`, iOS `maestro hierarchy`), bounds before and after.
+- Intermittent: try ten times, then force the race (throttled/offline network, `<KEY>-TMP` delay, backgrounding) before calling it unreproducible.
+- Can't reproduce: stop, report what you matched and tried; never fix blind. Already fixed on `origin/main`: name the commit and PR, stop.
+- Dry run: root cause from the code read, labelled a hypothesis with the fix plan.
 
 ## Phase 3: Root cause and fix plan
+**REQUIRED SUB-SKILL:** `superpowers:systematic-debugging`, not brainstorming. No fix before evidence shows the cause; where the ticket's technical notes disagree, observation wins.
 
-**REQUIRED SUB-SKILL:** invoke `superpowers:systematic-debugging`, not brainstorming. Do not propose a fix before the root cause is shown by evidence. Where the ticket's own technical notes disagree with what you observed, say so; the observation wins.
+**Fix plan** = the "Design and plan" gate:
+1. **Root cause** with evidence (log lines or file:line).
+2. **Fix**: smallest change removing the cause; logs used or visual classification, and why.
+3. **Regression test**: fails before, passes after.
+4. **QA cases**: ticket steps as case 1, plus every language, screen size, state and screen sharing the changed code. For a one-language layout fix, other languages are controls that must look unchanged.
+5. **Controls identical: how.** Visual fix: before any device run, prove controls (usually English) render as before via side-by-side render or snapshot of old vs new. A reused shared style is a claim, not proof: font, weight, icon, offsets must match. Caught here, it's settled at the gate; caught on device, it costs a re-capture.
+6. **Other platform**: the check's result.
+7. **Product, copy or design decisions**, decided and open; open ones follow `planning.md` "Open product points".
 
-**Output — fix plan**, shown to the user. This is the "Design and plan" gate; no fix is written before approval.
-1. **Root cause**, with the evidence: log lines, or file and line.
-2. **Fix**: the smallest change that removes the cause. Whether logs were used or the bug was classified as visual, and why.
-3. **Regression test** that fails before the fix and passes after.
-4. **QA cases**: the ticket's own steps as case 1, plus blast radius: every other language, screen size, state and screen that shares the changed code. For a layout fix made for one language, the other languages are controls that must look unchanged.
-5. **Controls stay identical: how.** For a visual fix, say how you checked that the controls (usually English) render exactly as before, and check it **before any device run**: a side-by-side render or a snapshot test of the old asset or view against the new one. Reusing an existing shared style or component is a claim to check, not a proof: font, weight, icon and offsets must all match the old image. A difference found here is settled at the gate; found on the device, it costs a second capture run.
-6. **Other platform**: the result of the check below.
-7. **Flagged product, copy or design decisions**, decided and open. Open ones follow "Open product points" in `planning.md` (read that section): draft the comment for the ticket owner, show the user, post on approval.
+**Platform scope:** fix only the affected platform. Check the other for the same cause in code, on a device if code can't settle it; "not affected" in the ticket is a claim. Also affected: ask the user, same ticket or new.
 
-**Platform scope.** Fix only the platform the bug is on. Check whether the other platform has the same defect: read its code for the same cause first, and look on a device when the code cannot settle it. The ticket saying "not affected" is a claim to verify, not a result. If the other platform has it too, tell the user and ask: same ticket, or a new one.
-
-**When a bug is bigger than one platform.** If the fix needs both apps, shared KMP code or a product decision, say so in the fix plan and use the feature rules for scope: both platforms, KMP first, PR order as in `shipping.md`. If part of the cause is in the backend, name it and the evidence, tell the user, and fix only the app side; never touch a backend repo.
+**Bigger than one platform:** needs both apps, KMP or a product decision? Say so and use feature scope (both platforms, KMP first, PR order per `shipping.md`). Backend cause: name it with evidence, tell the user, fix only the app side; never touch backend repos.
 
 ## Phase 4: Build
-
-- Worktree and device only for the affected platform (plus the other platform's device if the check above needs it).
-- Write the regression test first and watch it fail. While a capture agent uses the device, run tests on this ticket's test device (`devices.md`).
-- Stay on the cause. Nearby problems you notice become a proposed follow-up ticket.
+- Worktree and device for the affected platform only (plus the other's device if the check needs it).
+- Regression test first, watch it fail. While a capture agent uses the device, run tests on the test device (`devices.md`).
+- Stay on the cause; nearby problems become a proposed follow-up ticket.
 
 ## Phase 6: QA run
-
-- Re-run the ticket's exact steps on the fixed build, on the same matched device, and capture the "after" screenshot and recording in the same state as the "before".
-- Run the blast-radius cases.
-- Matrix: one row per case with before, after, PASS or FAIL, and the code proof.
+- Re-run the ticket's steps on the fixed build, same device, capturing after shots and recording in the same state as before. Recording and screenshot rules from `qa-and-evidence.md` apply to before and after.
+- Run the blast-radius cases. Matrix: per case, before, after, PASS/FAIL, code proof.
 
 ## Phase 8: Evidence Artifact
-
-Same page as for features, with these changes: root cause and fix in two or three lines at the top; before and after side by side for each case; controls (other languages, sizes) shown as unchanged.
+As for features, plus: root cause and fix in two or three lines on top; before/after side by side per case; controls shown unchanged.
 
 ## Phase 9: Ship
-
-- **One draft PR per bug ticket** per affected platform, even when several bugs are worked in the same session. Each ticket gets its own branch.
-- Several bugs may share one evidence page; each ticket still gets its own Jira comment.
-- Jira comment (HTML): PR link, root cause, fix and test, then a table of case × before × after naming the attached files, with the after shot embedded.
-- Anything the ticket says must happen after the fix lands (for example capturing a visual baseline in another repo): tell the user once; do not do it.
+- **One draft PR and branch per bug ticket** per affected platform, even when bugs share a session.
+- Bugs may share an evidence page; each ticket gets its own Jira comment: PR link, root cause, fix and test, then a case × before × after table naming the attached screenshots and trimmed recordings, after shot embedded.
+- Post-fix follow-ups the ticket names (e.g. a visual baseline in another repo): tell the user once; don't do them.
